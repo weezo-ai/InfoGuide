@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>СтудГид — Путеводитель студента</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk:wght@400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+<style>
+/* =====================
+   CSS VARIABLES & RESET
+   ===================== */
+:root {
+  --white: #ffffff;
+  --off-white: #f5f5f7;
+  --light-gray: #e8e8ed;
+  --mid-gray: #a0a0a8;
+  --dark-gray: #3a3a3c;
+  --black: #1d1d1f;
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-light: #e8f1fc;
+  --green: #30d158;
+  --orange: #ff9f0a;
+  --red: #ff3b30;
+  --purple: #bf5af2;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-md: 0 8px 30px rgba(0,0,0,0.10);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.13);
+  --shadow-hover: 0 12px 40px rgba(0,0,0,0.15);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--black);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+img { max-width: 100%; display: block; }
+input, textarea { font-family: inherit; }
+
+/* =====================
+   SCROLLBAR
+   ===================== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--off-white); }
+::-webkit-scrollbar-thumb { background: var(--light-gray); border-radius: 3px; }
+
+/* =====================
+   UTILITY CLASSES
+   ===================== */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid-gray);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.05;
+  color: var(--black);
+  margin-bottom: 20px;
+}
+
+.section-subtitle {
+  font-size: 18px;
+  color: var(--dark-gray);
+  max-width: 560px;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* =====================
+   NAVBAR
+   ===================== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  background: rgba(255,255,255,0.95);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--black);
+  font-style: italic;
+}
+
+.nav-logo span { color: var(--accent); font-style: normal; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark-gray);
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  background: var(--off-white);
+  color: var(--black);
+}
+
+.nav-cta {
+  background: var(--black) !important;
+  color: var(--white) !important;
+  font-weight: 500 !important;
+}
+
+.nav-cta:hover { background: var(--dark-gray) !important; }
+
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--black);
+  border-radius: 1px;
+  transition: var(--transition);
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 60px; left: 0; right: 0;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  padding: 20px 24px;
+  z-index: 999;
+  border-bottom: 1px solid var(--light-gray);
+  flex-direction: column;
+  gap: 4px;
+  animation: slideDown 0.3s ease;
+}
+
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--dark-gray);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--light-gray);
+}
+.mobile-menu a:last-child { border-bottom: none; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================
+   HERO
+   ===================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(0,113,227,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(191,90,242,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 13px;
+  color: var(--dark-gray);
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-badge-dot {
+  width: 8px; height: 8px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.85); }
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 1.0;
+  color: var(--black);
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: clamp(17px, 2vw, 20px);
+  color: var(--dark-gray);
+  font-weight: 300;
+  line-height: 1.65;
+  max-width: 560px;
+  margin-bottom: 48px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 30px;
+  transition: var(--transition);
+}
+
+.btn-primary:hover {
+  background: var(--dark-gray);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--off-white);
+  color: var(--black);
+  font-size: 16px;
+  font-weight: 400;
+  padding: 14px 32px;
+  border-radius: 30px;
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+}
+
+.btn-secondary:hover {
+  background: var(--light-gray);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 80px;
+  padding-top: 48px;
+  border-top: 1px solid var(--light-gray);
+  animation: fadeUp 0.8s 0.4s ease both;
+}
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 40px;
+  color: var(--black);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 14px;
+  color: var(--mid-gray);
+  margin-top: 4px;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================
+   SECTION HEADER
+   ===================== */
+.section-header {
+  margin-bottom: 60px;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* =====================
+   CARD BASE
+   ===================== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.card-body {
+  padding: 20px 24px 24px;
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--mid-gray);
+  line-height: 1.6;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--mid-gray);
+}
+
+/* =====================
+   MAP SECTION
+   ===================== */
+#map-section {
+  background: var(--off-white);
+}
+
+.map-wrapper {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 520px;
+  background: linear-gradient(135deg, #e8f1fc 0%, #f0f4ff 50%, #e8f5f0 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Stylized map grid */
+.map-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,113,227,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,113,227,0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Roads */
+.map-road {
+  position: absolute;
+  background: rgba(255,255,255,0.85);
+  border-radius: 2px;
+}
+
+.map-road.h { height: 8px; left: 0; right: 0; }
+.map-road.v { width: 8px; top: 0; bottom: 0; }
+.map-road.h1 { top: 30%; }
+.map-road.h2 { top: 55%; }
+.map-road.h3 { top: 75%; }
+.map-road.v1 { left: 20%; }
+.map-road.v2 { left: 45%; }
+.map-road.v3 { left: 70%; }
+
+/* Blocks */
+.map-block {
+  position: absolute;
+  background: rgba(255,255,255,0.6);
+  border-radius: 6px;
+  border: 1px solid rgba(0,113,227,0.08);
+}
+
+/* Map markers */
+.map-marker {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: var(--transition);
+}
+
+.map-marker:hover { transform: translateY(-4px) scale(1.1); }
+.map-marker:hover .map-tooltip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-4px); }
+
+.marker-pin {
+  width: 40px; height: 40px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  transition: var(--transition);
+}
+
+.marker-pin span {
+  display: block;
+  transform: rotate(45deg);
+  font-size: 18px;
+}
+
+.marker-pin.blue { background: var(--accent); }
+.marker-pin.green { background: var(--green); }
+.marker-pin.orange { background: var(--orange); }
+.marker-pin.red { background: var(--red); }
+.marker-pin.purple { background: var(--purple); }
+
+.marker-label {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--black);
+  background: var(--white);
+  padding: 3px 10px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.map-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--black);
+  color: var(--white);
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.map-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: var(--black);
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dark-gray);
+}
+
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+/* =====================
+   CATALOG SECTION
+   ===================== */
+.catalog-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark-gray);
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  transition: var(--transition);
+}
+
+.tab-btn:hover {
+  background: var(--light-gray);
+  color: var(--black);
+}
+
+.tab-btn.active {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.tab-icon { font-size: 16px; }
+
+.catalog-panel { display: none; }
+.catalog-panel.active { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.place-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.place-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+
+.place-img {
+  height: 180px;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 52px;
+  position: relative;
+  overflow: hidden;
+}
+
+.place-img-gradient {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+}
+
+.place-body { padding: 20px; }
+
+.place-name {
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--black);
+}
+
+.place-desc {
+  font-size: 13px;
+  color: var(--mid-gray);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.place-addr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--mid-gray);
+}
+
+.place-rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--orange);
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+/* =====================
+   TIPS SECTION
+   ===================== */
+#tips-section { background: var(--off-white); }
+
+.tips-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.tips-panel { display: none; }
+.tips-panel.active { display: flex; flex-direction: column; gap: 12px; }
+
+.tip-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 28px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tip-header:hover { background: rgba(0,0,0,0.02); }
+
+.tip-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tip-icon {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.tip-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--black);
+}
+
+.tip-chevron {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--mid-gray);
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.tip-card.open .tip-chevron {
+  transform: rotate(180deg);
+  background: var(--black);
+  color: var(--white);
+}
+
+.tip-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tip-card.open .tip-body { max-height: 500px; }
+
+.tip-content {
+  padding: 0 28px 28px 88px;
+  font-size: 15px;
+  color: var(--dark-gray);
+  line-height: 1.7;
+}
+
+/* =====================
+   NEWS SECTION
+   ===================== */
+.news-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.news-featured {
+  background: var(--black);
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  color: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 460px;
+}
+
+.news-featured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top right, rgba(0,113,227,0.3) 0%, transparent 60%);
+}
+
+.news-featured:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.news-featured-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.news-featured-emoji {
+  font-size: 80px;
+  margin-bottom: 24px;
+  position: relative;
+  display: block;
+  line-height: 1;
+}
+
+.news-featured-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.15;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.news-featured-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  font-weight: 300;
+  position: relative;
+  margin-bottom: 28px;
+}
+
+.news-featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  position: relative;
+}
+
+.news-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.news-mini {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  cursor: pointer;
+  transition: var(--transition);
+  flex: 1;
+}
+
+.news-mini:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: transparent;
+}
+
+.news-mini-emoji { font-size: 32px; margin-bottom: 12px; display: block; }
+.news-mini-date { font-size: 12px; color: var(--mid-gray); margin-bottom: 8px; }
+.news-mini-title { font-size: 16px; font-weight: 500; color: var(--black); line-height: 1.35; margin-bottom: 8px; }
+.news-mini-desc { font-size: 13px; color: var(--mid-gray); line-height: 1.55; }
+
+/* =====================
+   CONTACT SECTION
+   ===================== */
+#contact-section { background: var(--off-white); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-card {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: var(--transition);
+}
+
+.contact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: transparent;
+}
+
+.contact-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.contact-icon.blue { background: rgba(0,113,227,0.1); }
+.contact-icon.green { background: rgba(48,209,88,0.1); }
+.contact-icon.purple { background: rgba(191,90,242,0.1); }
+.contact-icon.orange { background: rgba(255,159,10,0.1); }
+
+.contact-card-label { font-size: 12px; color: var(--mid-gray); margin-bottom: 4px; }
+.contact-card-value { font-size: 16px; font-weight: 500; color: var(--black); }
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: 24px;
+  font-size: 14px;
+  color: var(--dark-gray);
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+  transform: translateY(-2px);
+}
+
+/* FORM */
+.contact-form-wrap {
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-radius: var(--radius-xl);
+  padding: 40px;
+}
+
+.form-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--black);
+  margin-bottom: 8px;
+}
+
+.form-subtitle {
+  font-size: 15px;
+  color: var(--mid-gray);
+  margin-bottom: 32px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-gray);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.form-input, .form-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--black);
+  background: var(--off-white);
+  transition: var(--transition);
+  outline: none;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--accent);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(0,113,227,0.08);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.form-btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--black);
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-size: 16px;
+  font-weight: 500;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.form-btn:hover {
+  background: var(--dark-gray);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  background: rgba(48,209,88,0.08);
+  border: 1px solid rgba(48,209,88,0.2);
+  border-radius: var(--radius-sm);
+  margin-top: 16px;
+  font-size: 15px;
+  color: #1c7d3a;
+}
+
+/* =====================
+   CHATBOT
+   ===================== */
+.chat-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2000;
+}
+
+.chat-toggle-btn {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  transition: var(--transition);
+  cursor: pointer;
+  border: none;
+}
+
+.chat-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+
+.chat-badge {
+  position: absolute;
+  top: -2px; right: -2px;
+  width: 18px; height: 18px;
+  background: var(--red);
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  font-size: 10px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.chat-window {
+  position: absolute;
+  bottom: 76px;
+  right: 0;
+  width: 380px;
+  height: 540px;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px) scale(0.95);
+  transform-origin: bottom right;
+  transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.chat-window.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.chat-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.chat-header-info { flex: 1; }
+.chat-header-name { font-size: 15px; font-weight: 500; }
+.chat-header-status {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+}
+
+.status-dot {
+  width: 6px; height: 6px;
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.chat-close-btn {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+}
+
+.chat-close-btn:hover { background: rgba(255,255,255,0.2); color: var(--white); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar { width: 4px; }
+.chat-messages::-webkit-scrollbar-thumb { background: var(--light-gray); border-radius: 2px; }
+
+.msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 85%;
+  animation: msgIn 0.3s ease both;
+}
+
+@keyframes msgIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg.bot { align-self: flex-start; }
+.msg.user { align-self: flex-end; }
+
+.msg-bubble {
+  padding: 11px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.msg.bot .msg-bubble {
+  background: var(--off-white);
+  color: var(--black);
+  border-radius: 4px 18px 18px 18px;
+}
+
+.msg.user .msg-bubble {
+  background: var(--black);
+  color: var(--white);
+  border-radius: 18px 4px 18px 18px;
+}
+
+.msg-time {
+  font-size: 11px;
+  color: var(--mid-gray);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+
+.msg.user .msg-time { text-align: right; }
+
+.chat-quick-replies {
+  padding: 12px 20px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  border-top: 1px solid var(--light-gray);
+}
+
+.chat-quick-replies::-webkit-scrollbar { display: none; }
+
+.quick-reply {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-radius: 16px;
+  font-size: 12px;
+  color: var(--dark-gray);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.quick-reply:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.chat-input-row {
+  padding: 14px 20px;
+  border-top: 1px solid var(--light-gray);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 20px;
+  font-size: 14px;
+  outline: none;
+  transition: var(--transition);
+  background: var(--off-white);
+}
+
+.chat-input:focus {
+  border-color: var(--accent);
+  background: var(--white);
+}
+
+.chat-send-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  flex-shrink: 0;
+}
+
+.chat-send-btn:hover { background: var(--dark-gray); transform: scale(1.1); }
+
+/* TYPING INDICATOR */
+.typing-indicator .msg-bubble {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 18px;
+}
+
+.typing-dot {
+  width: 6px; height: 6px;
+  background: var(--mid-gray);
+  border-radius: 50%;
+  animation: typingBounce 1.2s infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* =====================
+   MODAL
+   ===================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  max-width: 560px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  transform: translateY(24px) scale(0.96);
+  transition: var(--transition);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-overlay.open .modal {
+  transform: translateY(0) scale(1);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px 0;
+}
+
+.modal-close {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--mid-gray);
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.modal-close:hover { background: var(--light-gray); color: var(--black); }
+
+.modal-emoji { font-size: 56px; padding: 32px 32px 0; display: block; }
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--black);
+  padding: 16px 32px 8px;
+  line-height: 1.2;
+}
+
+.modal-tag {
+  margin: 0 32px;
+  display: inline-flex;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.05em;
+}
+
+.modal-body {
+  padding: 20px 32px 32px;
+  font-size: 15px;
+  color: var(--dark-gray);
+  line-height: 1.7;
+}
+
+.modal-info-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--mid-gray);
+}
+
+/* =====================
+   FOOTER
+   ===================== */
+.footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 60px 0 40px;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--white);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.footer-logo span { color: var(--accent); font-style: normal; }
+
+.footer-desc {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+  font-weight: 300;
+  max-width: 240px;
+}
+
+.footer-col-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+
+.footer-links a {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  transition: var(--transition);
+}
+
+.footer-links a:hover { color: var(--white); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-copy {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* =====================
+   SCROLL REVEAL
+   ===================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 1024px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .catalog-panel.active { grid-template-columns: repeat(2, 1fr); }
+  .news-grid { grid-template-columns: 1fr; }
+  .news-featured { min-height: 320px; }
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 70px 0; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .hero-stats { gap: 28px; flex-wrap: wrap; }
+  .hero-stat-num { font-size: 32px; }
+  .catalog-panel.active { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .chat-window { width: calc(100vw - 32px); right: -28px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .section-header-row { flex-direction: column; align-items: flex-start; }
+  .contact-form-wrap { padding: 28px 24px; }
+  .modal-title { font-size: 22px; }
+  .modal-body { padding: 20px 24px 28px; }
+  .modal-emoji { padding: 24px 24px 0; font-size: 48px; }
+  .modal-header { padding: 24px 24px 0; }
+  .modal-tag { margin: 0 24px; }
+  .tip-content { padding: 0 20px 20px 20px; }
+}
+
+@media (max-width: 480px) {
+  .hero-actions { flex-direction: column; align-items: flex-start; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .social-links { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <a href="#" class="nav-logo">Студ<span>Гид</span></a>
+  <ul class="nav-links">
+    <li><a href="#map-section">Карта</a></li>
+    <li><a href="#catalog-section">Места</a></li>
+    <li><a href="#tips-section">Советы</a></li>
+    <li><a href="#news-section">Новости</a></li>
+    <li><a href="#contact-section" class="nav-cta">Контакты</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburgerBtn" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#map-section" onclick="closeMobileMenu()">🗺️ Карта</a>
+  <a href="#catalog-section" onclick="closeMobileMenu()">🏢 Места</a>
+  <a href="#tips-section" onclick="closeMobileMenu()">🎓 Советы</a>
+  <a href="#news-section" onclick="closeMobileMenu()">📢 Новости</a>
+  <a href="#contact-section" onclick="closeMobileMenu()">📞 Контакты</a>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Путеводитель для студентов · 2024
+      </div>
+      <h1 class="hero-title">
+        Всё что нужно,<br />
+        <em>прямо здесь</em>
+      </h1>
+      <p class="hero-desc">
+        Интерактивный справочник для студентов — карта кампуса, лучшие места, советы, новости и умный помощник в одном месте.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalog-section" class="btn-primary">Найти место <span>→</span></a>
+        <a href="#tips-section" class="btn-secondary">Советы студентам</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">120+</div>
+          <div class="hero-stat-label">Мест на карте</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">48</div>
+          <div class="hero-stat-label">Полезных советов</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">24/7</div>
+          <div class="hero-stat-label">Бот-помощник</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MAP SECTION ===================== -->
+<section class="section" id="map-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Инфраструктура</div>
+      <div class="section-header-row">
+        <h2 class="section-title">Карта<br />кампуса</h2>
+        <p class="section-subtitle">Все важные объекты рядом с университетом — от общежитий до больниц.</p>
+      </div>
+    </div>
+
+    <div class="map-wrapper reveal">
+      <!-- Stylized SVG Map Placeholder -->
+      <div class="map-placeholder" id="mapContainer">
+        <div class="map-grid"></div>
+
+        <!-- Road grid -->
+        <div class="map-road h h1"></div>
+        <div class="map-road h h2"></div>
+        <div class="map-road h h3"></div>
+        <div class="map-road v v1"></div>
+        <div class="map-road v v2"></div>
+        <div class="map-road v v3"></div>
+
+        <!-- City blocks -->
+        <div class="map-block" style="left:22%;top:10%;width:21%;height:18%;"></div>
+        <div class="map-block" style="left:47%;top:10%;width:21%;height:18%;"></div>
+        <div class="map-block" style="left:72%;top:10%;width:14%;height:18%;"></div>
+        <div class="map-block" style="left:2%;top:32%;width:16%;height:21%;"></div>
+        <div class="map-block" style="left:22%;top:32%;width:21%;height:21%;"></div>
+        <div class="map-block" style="left:47%;top:32%;width:21%;height:21%;"></div>
+        <div class="map-block" style="left:72%;top:32%;width:22%;height:21%;"></div>
+        <div class="map-block" style="left:2%;top:57%;width:16%;height:16%;"></div>
+        <div class="map-block" style="left:22%;top:57%;width:21%;height:16%;"></div>
+        <div class="map-block" style="left:47%;top:57%;width:47%;height:16%;"></div>
+        <div class="map-block" style="left:2%;top:77%;width:68%;height:16%;"></div>
+        <div class="map-block" style="left:72%;top:77%;width:22%;height:16%;"></div>
+
+        <!-- MARKERS -->
+        <!-- University -->
+        <div class="map-marker" style="left:33%;top:28%;" onclick="openModal('uni')">
+          <div class="map-tooltip">🎓 Государственный Университет<br>ул. Ленина, 1</div>
+          <div class="marker-pin blue"><span>🎓</span></div>
+          <div class="marker-label">Университет</div>
+        </div>
+
+        <!-- Dorm 1 -->
+        <div class="map-marker" style="left:58%;top:50%;" onclick="openModal('dorm1')">
+          <div class="map-tooltip">🏠 Общежитие №1<br>пр. Студенческий, 5</div>
+          <div class="marker-pin green"><span>🏠</span></div>
+          <div class="marker-label">Общежитие №1</div>
+        </div>
+
+        <!-- Dorm 2 -->
+        <div class="map-marker" style="left:15%;top:72%;" onclick="openModal('dorm2')">
+          <div class="map-tooltip">🏠 Общежитие №2<br>пр. Студенческий, 7</div>
+          <div class="marker-pin green"><span>🏠</span></div>
+          <div class="marker-label">Общежитие №2</div>
+        </div>
+
+        <!-- Hospital -->
+        <div class="map-marker" style="left:78%;top:22%;" onclick="openModal('hospital')">
+          <div class="map-tooltip">🏥 Городская Поликлиника №3<br>ул. Медицинская, 12</div>
+          <div class="marker-pin red"><span>🏥</span></div>
+          <div class="marker-label">Поликлиника</div>
+        </div>
+
+        <!-- Shop -->
+        <div class="map-marker" style="left:45%;top:72%;" onclick="openModal('shop')">
+          <div class="map-tooltip">🛒 Супермаркет "Магнум"<br>пр. Центральный, 22</div>
+          <div class="marker-pin orange"><span>🛒</span></div>
+          <div class="marker-label">Магнум</div>
+        </div>
+
+        <!-- Library -->
+        <div class="map-marker" style="left:25%;top:53%;" onclick="openModal('library')">
+          <div class="map-tooltip">📚 Городская Библиотека<br>ул. Пушкина, 8</div>
+          <div class="marker-pin purple"><span>📚</span></div>
+          <div class="marker-label">Библиотека</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend reveal" style="margin-top:24px;">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div> Университет</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Общежития</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> Медучреждения</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--orange)"></div> Магазины</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> Культура</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CATALOG SECTION ===================== -->
+<section class="section" id="catalog-section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Каталог мест</div>
+      <h2 class="section-title">Лучшие места<br />рядом</h2>
+    </div>
+
+    <!-- Tabs -->
+    <div class="catalog-tabs reveal" id="catalogTabs">
+      <button class="tab-btn active" onclick="switchCatalog('cafe', this)">
+        <span class="tab-icon">☕</span> Кафе
+      </button>
+      <button class="tab-btn" onclick="switchCatalog('banks', this)">
+        <span class="tab-icon">🏦</span> Банки
+      </button>
+      <button class="tab-btn" onclick="switchCatalog('restaurants', this)">
+        <span class="tab-icon">🍽️</span> Рестораны
+      </button>
+      <button class="tab-btn" onclick="switchCatalog('stations', this)">
+        <span class="tab-icon">🚉</span> Вокзалы
+      </button>
+      <button class="tab-btn" onclick="switchCatalog('entertainment', this)">
+        <span class="tab-icon">🎭</span> Развлечения
+      </button>
+      <button class="tab-btn" onclick="switchCatalog('gaming', this)">
+        <span class="tab-icon">🎮</span> Кибер-клубы
+      </button>
+    </div>
+
+    <!-- Panels -->
+    <div id="catalog-cafe" class="catalog-panel active reveal">
+      <!-- Cards injected by JS -->
+    </div>
+    <div id="catalog-banks" class="catalog-panel reveal"></div>
+    <div id="catalog-restaurants" class="catalog-panel reveal"></div>
+    <div id="catalog-stations" class="catalog-panel reveal"></div>
+    <div id="catalog-entertainment" class="catalog-panel reveal"></div>
+    <div id="catalog-gaming" class="catalog-panel reveal"></div>
+  </div>
+</section>
+
+<!-- ===================== TIPS SECTION ===================== -->
+<section class="section" id="tips-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Полезные советы</div>
+      <h2 class="section-title">Как стать<br />настоящим студентом</h2>
+    </div>
+
+    <div class="tips-tabs reveal">
+      <button class="tab-btn active" onclick="switchTips('life', this)">
+        <span class="tab-icon">🌆</span> Жизнь вне университета
+      </button>
+      <button class="tab-btn" onclick="switchTips('study', this)">
+        <span class="tab-icon">📚</span> Учёба
+      </button>
+    </div>
+
+    <div id="tips-life" class="tips-panel active reveal" id="tips-panel-life"></div>
+    <div id="tips-study" class="tips-panel reveal" id="tips-panel-study"></div>
+  </div>
+</section>
+
+<!-- ===================== NEWS SECTION ===================== -->
+<section class="section" id="news-section" style="background:var(--off-white);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Новости и мероприятия</div>
+      <h2 class="section-title">Что происходит<br />в кампусе</h2>
+    </div>
+
+    <div class="news-grid reveal" id="newsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT SECTION ===================== -->
+<section class="section" id="contact-section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Обратная связь</div>
+      <h2 class="section-title">Есть вопросы?<br />Пишите нам</h2>
+    </div>
+
+    <div class="contact-grid reveal">
+      <!-- Info -->
+      <div>
+        <div class="contact-info-cards">
+          <div class="contact-card">
+            <div class="contact-icon blue">📞</div>
+            <div>
+              <div class="contact-card-label">Телефон</div>
+              <div class="contact-card-value">+7 (727) 123-45-67</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon green">✉️</div>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value">info@studgid.kz</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon orange">📍</div>
+            <div>
+              <div class="contact-card-label">Адрес</div>
+              <div class="contact-card-value">ул. Ленина, 1, корп. A</div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon purple">🕐</div>
+            <div>
+              <div class="contact-card-label">Часы работы</div>
+              <div class="contact-card-value">Пн–Пт, 9:00 — 18:00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links" style="margin-top:24px;">
+          <a href="#" class="social-btn">📱 Telegram</a>
+          <a href="#" class="social-btn">📘 VK</a>
+          <a href="#" class="social-btn">📸 Instagram</a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-wrap">
+        <div class="form-title">Написать нам</div>
+        <div class="form-subtitle">Ответим в течение 24 часов</div>
+
+        <div class="form-group">
+          <label class="form-label">Ваше имя</label>
+          <input type="text" class="form-input" id="contactName" placeholder="Иван Иванов" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email (необязательно)</label>
+          <input type="email" class="form-input" id="contactEmail" placeholder="your@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Сообщение</label>
+          <textarea class="form-textarea" id="contactMsg" placeholder="Ваш вопрос или предложение..."></textarea>
+        </div>
+        <button class="form-btn" onclick="submitForm()">
+          Отправить сообщение <span>→</span>
+        </button>
+        <div class="form-success" id="formSuccess">
+          ✅ Сообщение отправлено! Мы ответим в ближайшее время.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Студ<span>Гид</span></div>
+        <p class="footer-desc">Интерактивный путеводитель для студентов. Всё необходимое в одном месте.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Разделы</div>
+        <ul class="footer-links">
+          <li><a href="#map-section">Карта кампуса</a></li>
+          <li><a href="#catalog-section">Каталог мест</a></li>
+          <li><a href="#tips-section">Советы</a></li>
+          <li><a href="#news-section">Новости</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Категории</div>
+        <ul class="footer-links">
+          <li><a href="#">Кафе</a></li>
+          <li><a href="#">Банки</a></li>
+          <li><a href="#">Рестораны</a></li>
+          <li><a href="#">Развлечения</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <ul class="footer-links">
+          <li><a href="#">+7 (727) 123-45-67</a></li>
+          <li><a href="#">info@studgid.kz</a></li>
+          <li><a href="#">Telegram</a></li>
+          <li><a href="#">VK</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 СтудГид. Создано для студентов.</div>
+      <div class="footer-copy">Версия 1.0</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CHATBOT ===================== -->
+<div class="chat-fab" id="chatFab">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">Студент-Бот</div>
+        <div class="chat-header-status"><span class="status-dot"></span> Всегда онлайн</div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages"></div>
+
+    <div class="chat-quick-replies" id="quickReplies">
+      <button class="quick-reply" onclick="sendQuick('Кафе рядом')">☕ Кафе</button>
+      <button class="quick-reply" onclick="sendQuick('Банки')">🏦 Банки</button>
+      <button class="quick-reply" onclick="sendQuick('Советы по учёбе')">📚 Советы</button>
+      <button class="quick-reply" onclick="sendQuick('Новости университета')">📢 Новости</button>
+      <button class="quick-reply" onclick="sendQuick('Общежития')">🏠 Общежития</button>
+    </div>
+
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Написать сообщение..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="chat-send-btn" onclick="sendChat()">↑</button>
+    </div>
+  </div>
+
+  <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()">💬</button>
+  <div class="chat-badge">1</div>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <span class="modal-emoji" id="modalEmoji"></span>
+    <div class="modal-title" id="modalTitle"></div>
+    <span class="modal-tag" id="modalTag"></span>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+/* =====================
+   DATA
+   ===================== */
+
+// CATALOG DATA
+const catalogData = {
+  cafe: [
+    { emoji:'☕', name:'Кофе & Кружка', desc:'Уютная кофейня с домашней выпечкой и тихой атмосферой.', addr:'ул. Студенческая, 12', tag:'Кафе', rating:'4.8', hours:'08:00–22:00', full:'Отличное место для учёбы с ноутбуком. Есть быстрый Wi-Fi, розетки у каждого стола, книжный уголок. Фирменный напиток — карамельный латте со взбитыми сливками. Цены студенческие. По понедельникам скидка 10% по студбилету.', gradient:'linear-gradient(135deg, #f5f0e8, #e8d5c4)' },
+    { emoji:'🧋', name:'BobaBoom', desc:'Тайский чай, смузи, вафли и лёгкие закуски.', addr:'пр. Молодёжный, 8', tag:'Кафе', rating:'4.7', hours:'10:00–23:00', full:'Тренди-кафе с азиатскими напитками. Огромный выбор чая с тапиокой — более 30 вкусов. Фотогеничный интерьер. Часто проводят акции для студентов в соцсетях. Комплексный ланч от 800 тг.', gradient:'linear-gradient(135deg, #f0e8ff, #d5c4f5)' },
+    { emoji:'🥐', name:'Французское утро', desc:'Круассаны, капучино и завтраки весь день.', addr:'ул. Пушкина, 3', tag:'Кафе', rating:'4.6', hours:'07:30–21:00', full:'Настоящая французская кофейня. Свежая выпечка каждое утро. Лучший круассан в городе по мнению горожан. Завтрак подают с 7:30 до 14:00. Тихая музыка, приятная атмосфера, отличный кофе из свежей обжарки.', gradient:'linear-gradient(135deg, #fff8e8, #f5e8c4)' },
+  ],
+  banks: [
+    { emoji:'🏦', name:'Halyk Bank', desc:'Полный спектр банковских услуг, банкомат 24/7.', addr:'пр. Ленина, 45', tag:'Банк', rating:'4.3', hours:'09:00–18:00', full:'Крупнейший банк страны. Для студентов предлагает специальный пакет "Студент" — бесплатное обслуживание карты, кешбэк 5% на покупки в кафе. Отдельная очередь для студентов. Банкомат работает круглосуточно.', gradient:'linear-gradient(135deg, #e8f5e8, #c4f0c4)' },
+    { emoji:'💳', name:'Kaspi Bank', desc:'Мобильный банк, рассрочка и быстрые переводы.', addr:'ул. Абая, 22', tag:'Банк', rating:'4.9', hours:'09:00–18:00', full:'Самый популярный банк среди молодёжи. Карта Kaspi Gold — бесплатно. Рассрочка 0% у тысяч партнёров. Переводы мгновенно через приложение. QR-оплата везде. Можно всё сделать онлайн без посещения отделения.', gradient:'linear-gradient(135deg, #ffe8e8, #f5c4c4)' },
+    { emoji:'🏧', name:'ForteBank', desc:'Студенческий вклад и льготные условия.', addr:'ул. Мира, 15', tag:'Банк', rating:'4.4', hours:'09:00–17:30', full:'ForteBank предлагает студентам специальные условия: накопительный счёт с повышенной ставкой и бесплатная карта на весь период обучения. Отделение небольшое, очереди минимальные.', gradient:'linear-gradient(135deg, #e8f0ff, #c4d5f5)' },
+  ],
+  restaurants: [
+    { emoji:'🍜', name:'Дом Плова', desc:'Традиционная узбекская кухня, большие порции.', addr:'ул. Байтурсынова, 9', tag:'Ресторан', rating:'4.8', hours:'11:00–22:00', full:'Легендарный ресторан с настоящим ташкентским пловом. Готовят в большом казане прямо перед гостями. Ещё подают лагман, манты, самсу. Порции огромные — с лёгкостью можно взять на двоих. Бизнес-ланч 1200 тг с 11 до 15.', gradient:'linear-gradient(135deg, #fff5e8, #f5dfc4)' },
+    { emoji:'🍕', name:'PizzaHub', desc:'Пицца на тонком тесте, роллы и пасты.', addr:'пр. Молодёжный, 33', tag:'Ресторан', rating:'4.5', hours:'11:00–23:00', full:'Популярное у студентов место. Огромная пицца диаметром 45 см на компанию — 2800 тг. Доставка за 30 минут. Акция: каждую пятницу 2 пиццы по цене одной с 17 до 20.', gradient:'linear-gradient(135deg, #ffe8e8, #f5c4c4)' },
+    { emoji:'🥙', name:'Шаурма Палас', desc:'Свежая шаурма, хот-доги и сэндвичи круглосуточно.', addr:'ул. Студенческая, 5', tag:'Фастфуд', rating:'4.6', hours:'24/7', full:'Самое доступное место у университета. Шаурма с говядиной и курицей, запечённые картофельные дольки, домашние соусы. Открыты 24/7. Очень популярно после пар и по ночам в сессию.', gradient:'linear-gradient(135deg, #f5ffe8, #d5f5c4)' },
+  ],
+  stations: [
+    { emoji:'🚇', name:'ст. метро «Байконур»', desc:'Центральная станция метро, 3 линии.', addr:'пл. Республики', tag:'Метро', rating:'4.5', hours:'06:00–00:00', full:'Пересадочная станция на три линии метро. От университета — 10 минут пешком. Рядом автобусные остановки маршрутов №2, 7, 18. Студенческий проездной экономит 40% от стоимости.', gradient:'linear-gradient(135deg, #e8f0ff, #c4d5f5)' },
+    { emoji:'🚌', name:'Автовокзал «Центральный»', desc:'Рейсы в соседние города, маршрутки.', addr:'ул. Вокзальная, 1', tag:'Автовокзал', rating:'4.2', hours:'05:00–23:00', full:'Главный автовокзал города. Отсюда отправляются автобусы в Алматы, Шымкент, Астану и другие города. Камера хранения, кафе, аптека. Сюда ехать от университета на автобусе №7 — 20 минут.', gradient:'linear-gradient(135deg, #f0ffe8, #c4f5d5)' },
+    { emoji:'🚂', name:'Ж/Д вокзал', desc:'Поезда дальнего следования, билетные кассы.', addr:'пл. Вокзальная, 3', tag:'Ж/Д', rating:'4.4', hours:'24/7', full:'Главный железнодорожный вокзал. Рейсы до Алматы (4ч), Астаны (6ч), Шымкента (3ч). Электронные билеты можно купить на сайте. Зал ожидания круглосуточно. Камера хранения 500 тг/сутки.', gradient:'linear-gradient(135deg, #ffe8f5, #f5c4df)' },
+  ],
+  entertainment: [
+    { emoji:'🎬', name:'Кинотеатр «Арман»', desc:'5 залов, IMAX, студенческие цены.', addr:'ТРЦ "Мега", 3 этаж', tag:'Кино', rating:'4.7', hours:'10:00–00:00', full:'Современный мультиплекс с залом IMAX. Студентам скидка 30% по будням. Попкорн комбо на двоих. По вторникам — день студента: все сеансы 800 тг. Удобный сайт с онлайн-бронированием мест.', gradient:'linear-gradient(135deg, #f5e8ff, #e0c4f5)' },
+    { emoji:'🎳', name:'Боулинг «Страйк»', desc:'Боулинг, бильярд, аэрохоккей.', addr:'пр. Независимости, 67', tag:'Развлечения', rating:'4.5', hours:'12:00–02:00', full:'Большой развлекательный центр: 16 дорожек боулинга, 8 столов бильярда, аэрохоккей, игровые автоматы. В часы с 13 до 17 дорожка стоит вдвое дешевле. Есть кафе-бар.', gradient:'linear-gradient(135deg, #e8f5ff, #c4e0f5)' },
+    { emoji:'🎭', name:'Театр «Молодость»', desc:'Современные постановки для молодёжи.', addr:'ул. Театральная, 1', tag:'Театр', rating:'4.8', hours:'Сб–Вс 18:00', full:'Популярный молодёжный театр. Оригинальные постановки по современным текстам, интерактивные спектакли. Цены на студенческие билеты от 1200 тг. Абонемент выгоднее на 35%. Бронь на сайте.', gradient:'linear-gradient(135deg, #fff0e8, #f5d5c4)' },
+  ],
+  gaming: [
+    { emoji:'🎮', name:'CyberArena', desc:'ПК, PS5, VR-зона и турниры.', addr:'ул. Цифровая, 4', tag:'Кибер-клуб', rating:'4.9', hours:'10:00–05:00', full:'Топовый кибер-клуб города. 80 мощных ПК на Ryzen 9 + RTX 4090, 12 консолей PS5, VR-зона с 8 кабинами. Турниры по CS2, Dota 2, Valorant каждые выходные с призовым фондом. Ночной тариф с 22 до 06 — 400 тг/час.', gradient:'linear-gradient(135deg, #e8f0ff, #c4d5ff)' },
+    { emoji:'⚡', name:'GameZone Pro', desc:'24/7, кресла Herman Miller, 240Гц мониторы.', addr:'пр. Молодёжный, 41', tag:'Кибер-клуб', rating:'4.8', hours:'24/7', full:'Клуб премиум-класса с профессиональным оборудованием. Кресла Herman Miller Aeron, мониторы 240 Гц, гарнитуры HyperX. Приватные кабины для стримов. Студентам скидка 15% круглосуточно. Снеки и напитки на месте.', gradient:'linear-gradient(135deg, #ffe8f5, #ffc4e8)' },
+    { emoji:'🕹️', name:'RetroGame Club', desc:'Ностальгия: Dendy, SEGA, arcade.', addr:'ул. Ретро, 12', tag:'Развлечения', rating:'4.6', hours:'12:00–23:00', full:'Уникальный клуб с ретро-игровыми приставками: Dendy, SEGA Mega Drive, Super Nintendo, NeoGeo. Более 200 оригинальных картриджей. Аркадные автоматы 90-х. Для вечеринок можно арендовать весь зал.', gradient:'linear-gradient(135deg, #f5ffe8, #d5f5c4)' },
+  ]
+};
+
+// TIPS DATA
+const tipsData = {
+  life: [
+    { emoji:'🛒', title:'Как экономить на продуктах', text:'Покупай в супермаркетах по скидкам — ищи жёлтые ценники. Базарный рынок по выходным дешевле на 30–40%. Готовь сам дома: каша на завтрак, суп на обед стоят в 5 раз дешевле кафе. Заморозь готовую еду впрок, это экономит время и деньги.' },
+    { emoji:'🚌', title:'Транспорт и проездной', text:'Оформи студенческий проездной в любом отделении Kaspi — скидка 40% на проезд. Автобусы №2, 7, 18 идут прямо к университету. Яндекс.Такси в сплит-режиме с одногруппниками значительно дешевле. Велосипед — лучшее решение для поездок до 5 км.' },
+    { emoji:'🏠', title:'Жизнь в общежитии', text:'Сдай в администрацию заявку на комнату как можно раньше — места разбирают быстро. Познакомься с соседями: совместные покупки и приготовление еды экономят до 30%. Уважай тишину после 23:00 — это железное правило. Базовый набор: замок на шкаф, удлинитель, свои замки.' },
+    { emoji:'💊', title:'Как позаботиться о здоровье', text:'Прикрепись к поликлинике №3 по прописке — бесплатные анализы и приёмы. Университет страхует на период учёбы: прочти полис, это может сэкономить деньги. Аптека "Самсон" у университета — круглосуточно. Сделай прививку от гриппа осенью — бесплатно в студенческой поликлинике.' },
+    { emoji:'🎉', title:'Досуг и знакомства', text:'Вступай в студенческий клуб по интересам — там лучшие знакомства. КВН, волонтёрство, спортивные секции — всё бесплатно для студентов. Посещай культурные мероприятия: театры дают студбилеты за полцены. Telegram-каналы и группы ВК своего факультета — must have.' },
+    { emoji:'🔒', title:'Безопасность', text:'Не оставляй вещи без присмотра в общественных местах. Сохрани номера: студдеканат, скорая 103, полиция 102. Регистрируйся в МВД по адресу проживания в первые 30 дней. Сделай копии всех документов и храни в облаке.' },
+  ],
+  study: [
+    { emoji:'📅', title:'Планирование учёбы', text:'Составь расписание в Google Календаре с напоминаниями. Метод Pomodoro: 25 минут фокус — 5 минут отдых. Техника "интервального повторения" (Anki) для запоминания терминов. Недельный план: понедельник — разбор лекций, вторник-четверг — практика, пятница — повторение.' },
+    { emoji:'📖', title:'Где брать учебники', text:'Электронная библиотека университета — доступ бесплатно по логину студента. Z-Library и Library Genesis — крупнейшие онлайн-архивы книг. Телеграм-бот @studbooks_bot. Учебники у старшекурсников часто дешевле или бесплатно. Городская библиотека — запись по студбилету.' },
+    { emoji:'✍️', title:'Как писать курсовые и рефераты', text:'Начинай минимум за 2 недели до сдачи. Структура: введение → теория → практика → выводы. Использй Google Scholar и КиберЛенинка для источников. Антиплагиат: пиши своими словами, цитируй с кавычками. Оформление по ГОСТ — проверяй через методичку кафедры.' },
+    { emoji:'🤝', title:'Отношения с преподавателями', text:'Посещай лекции — преподаватели замечают. Задавай вопросы — это показывает интерес. Сдавай работы вовремя. Если возникают проблемы — предупреждай заранее, не пропадай. Консультации у преподавателей перед экзаменами — обязательно.' },
+    { emoji:'💻', title:'Цифровые инструменты студента', text:'Notion или Obsidian — лучший конспект. Google Docs — совместная работа с группой. Grammarly и LanguageTool — проверка грамматики. ChatGPT как репетитор — объясняет сложные темы простым языком. Figma, Canva — для презентаций красивее PowerPoint.' },
+    { emoji:'🧠', title:'Как пережить сессию', text:'Начинай готовиться за 3–4 недели. Составь список тем и отмечай готовые. Спи минимум 7 часов — мозг запоминает во сне. Учи с группой: объясняй тему другим — лучший способ запомнить. В день экзамена не зубри, лёгкое повторение и спокойный завтрак.' },
+  ]
+};
+
+// NEWS DATA
+const newsData = [
+  { id:0, emoji:'🎓', tag:'ГЛАВНОЕ', title:'День открытых дверей 2024: рекордные 3000 гостей', desc:'Университет принял студентов со всей страны. Ректор объявил о новых специальностях.', date:'15 марта 2024', full:'Ежегодный день открытых дверей прошёл с небывалым успехом. Более 3000 абитуриентов и их родителей посетили кампус. Ректор университета объявил об открытии трёх новых специальностей: "Искусственный интеллект", "Кибербезопасность" и "Устойчивое развитие". Экскурсии по лабораториям, мастер-классы от студентов, выставка научных проектов — всё прошло на высоком уровне.' },
+  { id:1, emoji:'🏆', tag:'Спорт', title:'Наша сборная победила на межвузовском турнире по футболу', desc:'Команда одержала победу в финале со счётом 3:1.', date:'10 марта 2024', full:'Университетская сборная по футболу в захватывающем финале обыграла команду Технического университета со счётом 3:1. Лучшим игроком турнира признан Алибек Сейтов с факультета IT. Следующий большой турнир — чемпионат страны среди вузов в апреле.' },
+  { id:2, emoji:'🔬', tag:'Наука', title:'Студенты разработали приложение для помощи слабовидящим', desc:'Проект занял 1-е место на республиканском хакатоне.', date:'5 марта 2024', full:'Команда студентов IT-факультета выиграла республиканский хакатон InnoHack 2024. Их приложение использует нейросеть для описания окружающей среды слабовидящим людям в режиме реального времени. Призовой фонд — 500 000 тенге. Проект будет доработан и выйдет в App Store этим летом.' },
+  { id:3, emoji:'🎭', tag:'Культура', title:'Студенческий КВН: запись в новый состав', desc:'Набираем артистичных и остроумных! Прослушивания 20–25 марта.', date:'3 марта 2024', full:'Университетская команда КВН открывает набор в новый состав. Ищем артистичных, харизматичных и умеющих смешить. Опыт не обязателен — главное желание. Прослушивания пройдут 20–25 марта в актовом зале. Успешные кандидаты войдут в команду и поедут на фестиваль в Москву.' },
+];
+
+/* =====================
+   RENDER FUNCTIONS
+   ===================== */
+
+// Render catalog cards
+function renderCatalog() {
+  Object.keys(catalogData).forEach(key => {
+    const panel = document.getElementById('catalog-' + key);
+    if (!panel) return;
+    panel.innerHTML = catalogData[key].map((item, i) => `
+      <div class="place-card" onclick="openModal('place-${key}-${i}')">
+        <div class="place-img" style="background:${item.gradient}">
+          <span style="position:relative;z-index:1">${item.emoji}</span>
+        </div>
+        <div class="place-body">
+          <div class="card-tag">${item.tag}</div>
+          <div class="place-name">${item.name}</div>
+          <div class="place-desc">${item.desc}</div>
+          <div class="place-addr">📍 ${item.addr}</div>
+          <div class="place-rating">★ ${item.rating} · 🕐 ${item.hours}</div>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+
+// Render tips
+function renderTips() {
+  ['life','study'].forEach(key => {
+    const panel = document.getElementById('tips-' + key);
+    if (!panel) return;
+    panel.innerHTML = tipsData[key].map((tip, i) => `
+      <div class="tip-card" id="tip-${key}-${i}">
+        <div class="tip-header" onclick="toggleTip('tip-${key}-${i}')">
+          <div class="tip-header-left">
+            <div class="tip-icon">${tip.emoji}</div>
+            <div class="tip-title">${tip.title}</div>
+          </div>
+          <div class="tip-chevron">▼</div>
+        </div>
+        <div class="tip-body">
+          <div class="tip-content">${tip.text}</div>
+        </div>
+      </div>
+    `).join('');
+  });
+}
+
+// Render news
+function renderNews() {
+  const grid = document.getElementById('newsGrid');
+  if (!grid) return;
+  const featured = newsData[0];
+  const mini = newsData.slice(1);
+  grid.innerHTML = `
+    <div class="news-featured" onclick="openModal('news-0')">
+      <span class="news-featured-tag">${featured.tag}</span>
+      <span class="news-featured-emoji">${featured.emoji}</span>
+      <div class="news-featured-title">${featured.title}</div>
+      <div class="news-featured-desc">${featured.desc}</div>
+      <div class="news-featured-meta">
+        <span>📅 ${featured.date}</span>
+        <span>· Читать далее →</span>
+      </div>
+    </div>
+    <div class="news-stack">
+      ${mini.map((n, i) => `
+        <div class="news-mini" onclick="openModal('news-${i+1}')">
+          <span class="news-mini-emoji">${n.emoji}</span>
+          <div class="news-mini-date">📅 ${n.date}</div>
+          <div class="news-mini-title">${n.title}</div>
+          <div class="news-mini-desc">${n.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* =====================
+   TABS
+   ===================== */
+function switchCatalog(key, btn) {
+  document.querySelectorAll('.catalog-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('#catalogTabs .tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('catalog-' + key);
+  if (panel) { panel.classList.add('active'); }
+  btn.classList.add('active');
+}
+
+function switchTips(key, btn) {
+  document.querySelectorAll('.tips-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tips-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById('tips-' + key);
+  if (panel) { panel.classList.add('active'); }
+  btn.classList.add('active');
+}
+
+/* =====================
+   ACCORDION (TIPS)
+   ===================== */
+function toggleTip(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.toggle('open');
+}
+
+/* =====================
+   MODAL
+   ===================== */
+
+// Map modal data
+const mapModals = {
+  uni: { emoji:'🎓', title:'Государственный Университет', tag:'Образование', body:'Главный учебный корпус. Основан в 1956 году. Более 15 факультетов, 12 000 студентов. Библиотека, лаборатории, спортзал, студенческий центр. Декан принимает по понедельникам и средам с 10:00 до 13:00.<div class="modal-info-row">📍 ул. Ленина, 1</div><div class="modal-info-row">📞 +7 727 123-45-67</div><div class="modal-info-row">🕐 Пн–Пт 08:00–20:00</div>' },
+  dorm1: { emoji:'🏠', title:'Общежитие №1', tag:'Жильё', body:'Главное студенческое общежитие на 1200 мест. Комнаты на 2 и 3 человека. Wi-Fi, прачечная, кухня на каждом этаже, охрана 24/7. Вахта работает круглосуточно. Заселение по направлению деканата.<div class="modal-info-row">📍 пр. Студенческий, 5</div><div class="modal-info-row">🕐 Вахта 24/7</div>' },
+  dorm2: { emoji:'🏠', title:'Общежитие №2', tag:'Жильё', body:'Новое общежитие, открыто в 2021 году. 600 мест, комнаты на 2 человека. Современный ремонт, отдельные санузлы, кондиционеры. Спортивная площадка во дворе. Расположено в 5 минутах от остановки автобуса №7.<div class="modal-info-row">📍 пр. Студенческий, 7</div><div class="modal-info-row">🕐 Вахта 24/7</div>' },
+  hospital: { emoji:'🏥', title:'Городская Поликлиника №3', tag:'Здоровье', body:'Студенческая поликлиника. Прикрепление бесплатное при наличии студбилета. Терапевт, стоматолог, хирург, психолог. Скорая помощь: 103. Запись онлайн на портале egov.kz.<div class="modal-info-row">📍 ул. Медицинская, 12</div><div class="modal-info-row">📞 103 (скорая)</div><div class="modal-info-row">🕐 Пн–Пт 08:00–20:00, Сб 09:00–14:00</div>' },
+  shop: { emoji:'🛒', title:'Супермаркет "Магнум"', tag:'Магазин', body:'Крупный супермаркет с широким ассортиментом. Свежие овощи и фрукты, хлебопекарня, кулинария. Приложение Magnum с персональными скидками. Самые низкие цены в городе по акциям каждую неделю. Паркинг, банкомат, аптека внутри.<div class="modal-info-row">📍 пр. Центральный, 22</div><div class="modal-info-row">🕐 08:00–23:00</div>' },
+  library: { emoji:'📚', title:'Городская Библиотека', tag:'Культура', body:'Крупнейшая библиотека города. Фонд — более 500 000 книг. Читальные залы, компьютерные места, зона коворкинга. Электронный каталог на сайте. Запись по студбилету или паспорту. Абонемент позволяет брать 5 книг на 30 дней.<div class="modal-info-row">📍 ул. Пушкина, 8</div><div class="modal-info-row">🕐 Пн–Пт 09:00–19:00, Сб 10:00–17:00</div>' },
+};
+
+function openModal(key) {
+  let data;
+  if (mapModals[key]) {
+    data = mapModals[key];
+  } else if (key.startsWith('place-')) {
+    const parts = key.split('-');
+    const cat = parts[1];
+    const idx = parseInt(parts[2]);
+    const item = catalogData[cat][idx];
+    data = {
+      emoji: item.emoji,
+      title: item.name,
+      tag: item.tag,
+      body: `${item.full}<div class="modal-info-row">📍 ${item.addr}</div><div class="modal-info-row">🕐 ${item.hours}</div><div class="modal-info-row" style="color:var(--orange)">★ ${item.rating}</div>`
+    };
+  } else if (key.startsWith('news-')) {
+    const idx = parseInt(key.split('-')[1]);
+    const n = newsData[idx];
+    data = {
+      emoji: n.emoji,
+      title: n.title,
+      tag: n.tag,
+      body: `<div class="modal-info-row" style="margin-bottom:12px;font-weight:500">📅 ${n.date}</div>${n.full}`
+    };
+  }
+  if (!data) return;
+
+  document.getElementById('modalEmoji').textContent = data.emoji;
+  document.getElementById('modalTitle').textContent = data.title;
+  document.getElementById('modalTag').textContent = data.tag;
+  document.getElementById('modalBody').innerHTML = data.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) {
+    closeModalDirect();
+  }
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* =====================
+   CHATBOT
+   ===================== */
+let chatOpen = false;
+
+const botResponses = {
+  'кафе': '☕ Вот лучшие кафе рядом:\n• Кофе & Кружка — ул. Студенческая, 12 (Wi-Fi, розетки)\n• BobaBoom — пр. Молодёжный, 8 (тайский чай)\n• Французское утро — ул. Пушкина, 3 (круассаны)\nПо студбилету скидки в большинстве заведений! ☕',
+  'банк': '🏦 Банки поблизости:\n• Halyk Bank — пр. Ленина, 45 (пакет "Студент")\n• Kaspi Bank — ул. Абая, 22 (карта Gold бесплатно)\n• ForteBank — ул. Мира, 15 (льготный вклад)\nРекомендую Kaspi Gold — переводы мгновенно! 💳',
+  'банки': '🏦 Банки поблизости:\n• Halyk Bank — пр. Ленина, 45 (пакет "Студент")\n• Kaspi Bank — ул. Абая, 22 (карта Gold бесплатно)\n• ForteBank — ул. Мира, 15 (льготный вклад)\nРекомендую Kaspi Gold — переводы мгновенно! 💳',
+  'общежит': '🏠 Общежития:\n• №1 — пр. Студенческий, 5 (1200 мест, с 2/3 чел)\n• №2 — пр. Студенческий, 7 (новое, 600 мест, по 2 чел)\nДля заселения нужно направление деканата. Подавай заявку заранее — места разбирают быстро!',
+  'учёб': '📚 Советы по учёбе:\n1. Метод Pomodoro — 25 мин фокус, 5 мин отдых\n2. Google Scholar для источников\n3. Anki для запоминания терминов\n4. Ходи на консультации перед экзаменами\n5. Начинай готовиться к сессии за 3–4 недели\nУдачи! 💪',
+  'совет': '🎓 Топ-советы для студентов:\n• Оформи студенческий проездной (−40%)\n• Закажи карту Kaspi Gold (бесплатно)\n• Запишись в поликлинику №3 по месту\n• Вступи в студенческий клуб по интересам\nЕсть конкретный вопрос? Спрашивай! 😊',
+  'новост': '📢 Свежие новости:\n🎓 День открытых дверей собрал 3000 гостей\n🏆 Сборная победила на турнире по футболу\n🔬 Студенты победили на хакатоне InnoHack\n🎭 КВН открывает набор в новый состав (20–25 марта)\nЗаходи в раздел "Новости" для подробностей!',
+  'ресторан': '🍽️ Рестораны рядом:\n• Дом Плова — ул. Байтурсынова, 9 (бизнес-ланч 1200 тг)\n• PizzaHub — пр. Молодёжный, 33 (пятница 2+1)\n• Шаурма Палас — ул. Студенческая, 5 (24/7, дёшево)\nДля экономии — всегда бизнес-ланч с 11 до 15! 🍜',
+  'кино': '🎬 Кинотеатр Арман:\nТРЦ "Мега", 3 этаж\nСтудентам −30% по будням\nВторник — день студента: все сеансы 800 тг\nЕсть зал IMAX! Билеты бронируй онлайн.',
+  'игр': '🎮 Кибер-клубы:\n• CyberArena — ул. Цифровая, 4 (RTX 4090, VR, турниры)\n• GameZone Pro — пр. Молодёжный, 41 (24/7, Herman Miller)\n• RetroGame Club — ул. Ретро, 12 (ностальгия 90-х)\nСтудентам скидка 15% в GameZone Pro!',
+  'привет': '👋 Привет! Я Студент-Бот, твой помощник по кампусу. Спроси меня про:\n• Кафе и рестораны 🍽️\n• Банки 🏦\n• Советы по учёбе 📚\n• Новости 📢\n• Общежития 🏠\nЧем могу помочь?',
+  'здравст': '👋 Привет! Я Студент-Бот, твой помощник по кампусу. Спроси меня про:\n• Кафе и рестораны 🍽️\n• Банки 🏦\n• Советы по учёбе 📚\n• Новости 📢\n• Общежития 🏠\nЧем могу помочь?',
+  'транспорт': '🚌 Транспорт:\n• Студенческий проездной — скидка 40%\n• Автобусы №2, 7, 18 — к университету\n• Метро "Байконур" — 10 мин пешком\n• Оформить проездной можно в Kaspi Bank',
+  'библиотек': '📚 Городская библиотека:\nул. Пушкина, 8\nПн–Пт 09:00–19:00, Сб 10:00–17:00\nЗапись по студбилету. До 5 книг на 30 дней. Есть зона коворкинга и компьютеры.',
+  'помощь': '🤖 Я умею помогать с:\n• Поиском мест (кафе, банки, рестораны)\n• Советами по учёбе и жизни\n• Новостями университета\n• Транспортом и маршрутами\n• Общежитиями\nПросто напиши, что тебя интересует!',
+};
+
+function getBotReply(msg) {
+  const lower = msg.toLowerCase();
+  for (const [key, reply] of Object.entries(botResponses)) {
+    if (lower.includes(key)) return reply;
+  }
+  return `🤔 Хм, я не уверен насчёт "${msg}".\nПопробуй спросить про: кафе, банки, рестораны, учёбу, советы, новости, общежития или транспорт.\nИли нажми одну из быстрых кнопок снизу!`;
+}
+
+function getTime() {
+  return new Date().toLocaleTimeString('ru', { hour:'2-digit', minute:'2-digit' });
+}
+
+function addMessage(text, role) {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  // Handle newlines
+  const formatted = text.replace(/\n/g, '<br>');
+  div.innerHTML = `<div class="msg-bubble">${formatted}</div><div class="msg-time">${getTime()}</div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function showTyping() {
+  const box = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot typing-indicator';
+  div.id = 'typingIndicator';
+  div.innerHTML = `<div class="msg-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  addMessage(msg, 'user');
+  showTyping();
+  setTimeout(() => {
+    removeTyping();
+    addMessage(getBotReply(msg), 'bot');
+  }, 1000 + Math.random() * 600);
+}
+
+function sendQuick(text) {
+  document.getElementById('chatInput').value = text;
+  sendChat();
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const win = document.getElementById('chatWindow');
+  const btn = document.getElementById('chatToggleBtn');
+  const badge = document.querySelector('.chat-badge');
+  if (chatOpen) {
+    win.classList.add('open');
+    btn.textContent = '✕';
+    badge.style.display = 'none';
+    // Initial greeting if empty
+    if (document.getElementById('chatMessages').children.length === 0) {
+      setTimeout(() => addMessage('👋 Привет! Я Студент-Бот. Чем могу помочь? Спроси про кафе, банки, советы или новости!', 'bot'), 300);
+    }
+  } else {
+    win.classList.remove('open');
+    btn.textContent = '💬';
+  }
+}
+
+/* =====================
+   NAVBAR SCROLL
+   ===================== */
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 20) { nav.classList.add('scrolled'); }
+  else { nav.classList.remove('scrolled'); }
+});
+
+/* =====================
+   MOBILE MENU
+   ===================== */
+let menuOpen = false;
+document.getElementById('hamburgerBtn').addEventListener('click', () => {
+  menuOpen = !menuOpen;
+  const menu = document.getElementById('mobileMenu');
+  if (menuOpen) { menu.classList.add('open'); }
+  else { menu.classList.remove('open'); }
+});
+
+function closeMobileMenu() {
+  menuOpen = false;
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+/* =====================
+   CONTACT FORM
+   ===================== */
+function submitForm() {
+  const name = document.getElementById('contactName').value.trim();
+  const msg = document.getElementById('contactMsg').value.trim();
+  if (!name || !msg) {
+    alert('Пожалуйста, заполните имя и сообщение');
+    return;
+  }
+  document.getElementById('formSuccess').style.display = 'block';
+  document.getElementById('contactName').value = '';
+  document.getElementById('contactEmail').value = '';
+  document.getElementById('contactMsg').value = '';
+  setTimeout(() => {
+    document.getElementById('formSuccess').style.display = 'none';
+  }, 4000);
+}
+
+/* =====================
+   SCROLL REVEAL
+   ===================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+function initReveal() {
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+/* =====================
+   INIT
+   ===================== */
+document.addEventListener('DOMContentLoaded', () => {
+  renderCatalog();
+  renderTips();
+  renderNews();
+  initReveal();
+});
+</script>
+</body>
+</html>
